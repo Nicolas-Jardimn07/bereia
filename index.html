@@ -24,7 +24,7 @@ h1,h2,h3{font-family:var(--read);line-height:1.1;margin:0;text-wrap:balance}p{ma
 .hero nav b{font:700 27px/1 var(--read);margin-right:auto}.bt[hidden]{display:none}.hero nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.hero nav .ap{border:1.5px solid var(--sb);border-radius:99px;padding:9px 19px}.hero nav .ap:hover{background:var(--hi);color:var(--hb)}
 .hero .w{padding:clamp(24px,3vw,40px) 0 clamp(40px,5vw,68px)}.hero .band{padding-block:0}
 .hero h1{font-size:clamp(40px,6.4vw,76px);max-width:13em;line-height:1.02}.hero .sub{font-size:clamp(18px,1.700vw,21px);max-width:35em;margin:20px 0 30px;color:var(--hm)}
-.ac{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ac .p{background:var(--hi);color:var(--hb)}.ac .p:hover{opacity:.88}.ac .s{border-color:var(--sb);color:var(--hi)}.ac .s:hover{background:var(--hh)}.nt{font-size:15px;color:var(--hm);margin-top:15px}
+.ac{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ac .p{background:var(--hi);color:var(--hb)}.ac .p:hover{opacity:.88}.ac .s{border-color:var(--sb);color:var(--hi)}.ac .s:hover{background:var(--hh)}.nt{max-width:34em;font-size:15px;color:var(--hm);margin-top:15px}
 .vs{margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--hl);padding-top:22px}.vs>p{font-size:16px;color:var(--hm)}
 .ws{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:4px 10px;justify-content:flex-start;margin:10px 0 0}
 .ws button{border:0;background:none;color:var(--hi);border-radius:16px;padding:12px clamp(10px,1.500vw,20px);text-align:center;cursor:pointer;font:inherit;transition:background .15s}.ws button:hover,.ws [aria-pressed=true]{background:var(--hh)}
@@ -103,17 +103,18 @@ liga();setInterval(()=>{if(document.hidden)return;$('an').classList.add('sai');c
 const S={pc:['Chrome ou Edge',['Abra este site no Chrome ou no Edge.','Clique no ícone de instalar, no fim da barra de endereço.','Confirme em “Instalar”. O ícone aparece junto dos seus programas.'],'Não achou o ícone? No Edge, abra o menu e vá em Aplicativos. No Chrome, abra o menu e procure a opção de instalar a página como app.'],
 mac:['Safari no Mac',['Abra o app em “Usar na web”.','No menu Arquivo, escolha “Adicionar ao Dock”.','Confirme em “Adicionar”.'],'Instale antes de começar a escrever: o Safari guarda os dados do app separados dos do site.'],
 fx:['Firefox',['No Firefox, use o Bereia direto na web.','Para ter o ícone no computador, abra este site no Chrome ou no Edge e instale por lá.'],'Os estudos ficam no navegador em que foram escritos. Para levar de um para outro, use o backup.'],
-and:['Android',['Abra este site no Chrome.','Toque no menu e em “Adicionar à tela inicial”.','Escolha “Instalar”.'],'O Bereia foi pensado para o computador, mas também funciona no celular.'],
+and:['Android',['Abra este site no Chrome.','Toque no menu e em “Adicionar à tela inicial”.','Escolha “Instalar”.'],'O celular não abre o app sozinho depois de instalar. Procure o ícone na tela inicial ou na lista de aplicativos. Se estiver só na lista, segure o ícone e arraste para a tela inicial.'],
 ios:['iPhone e iPad',['Abra o app em “Usar na web”, no Safari.','Toque em Compartilhar e em “Adicionar à Tela de Início”.','Toque em “Adicionar”.'],'Instale antes de começar a escrever: os dados do app ficam separados dos do Safari.']};
 const u=navigator.userAgent,cel=/Android/i.test(u)?'and':/iPhone|iPad/i.test(u)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1?'ios':'';let sis=cel||(/Firefox/i.test(u)?'fx':/Safari/i.test(u)&&!/Chrome|Chromium|Edg/i.test(u)?'mac':'pc'),pede=null,feito=false;
 function tabs(){$('tb').innerHTML=Object.entries(S).map(([k,v])=>`<button role="tab" data-s="${k}" aria-selected="${k==sis}">${v[0]}</button>`).join('');const v=S[sis];$('pa').innerHTML=`<ol>${v[1].map(x=>`<li>${x}</li>`).join('')}</ol><p class="d">${v[2]}</p>${pede?'<button class="bt" data-i>Instalar agora</button>':'<a class="bt" href="/app/">Usar na web</a>'}`}
 tabs();if(cel){$('ins').textContent='Instalar no celular';$('nt').textContent='Gratuito e sem cadastro. Melhor no computador, mas funciona aqui também.'}
 const marca=v=>{try{v?localStorage.setItem('bereia-instalado','1'):localStorage.removeItem('bereia-instalado')}catch{}};
-function jaTem(){feito=true;$('ins').textContent='Abrir o Bereia';$('web').hidden=true;$('nt').textContent=cel?'Já instalado. O ícone está na tela do seu aparelho.':'Já instalado neste computador. O ícone está junto dos seus programas.'}
+const ACHA='Instalado. Em alguns segundos, procure o ícone do Bereia na tela inicial ou na lista de aplicativos e abra por ele.';
+function jaTem(){feito=true;$('ins').textContent='Abrir o Bereia';$('web').hidden=true;$('nt').textContent=cel?ACHA:'Já instalado neste computador. O ícone está junto dos seus programas.'}
 const rot0=[$('ins').textContent,$('nt').textContent];try{if(localStorage.getItem('bereia-instalado'))jaTem()}catch{}
 async function instala(){if(feito){location.href='/app/';return}if(pede){const p=pede;pede=null;p.prompt();await p.userChoice.catch(()=>{});tabs();return}$('instalar').scrollIntoView()}
 $('ins').onclick=instala;$('tb').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sis=b.dataset.s;tabs()}};$('pa').onclick=e=>{if(e.target.closest('[data-i]'))instala()};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;if(feito){feito=false;marca(0);[$('ins').textContent,$('nt').textContent]=rot0;$('web').hidden=false}tabs()});addEventListener('appinstalled',()=>{pede=null;marca(1);jaTem();tabs()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;if(feito){feito=false;marca(0);[$('ins').textContent,$('nt').textContent]=rot0;$('web').hidden=false}tabs()});addEventListener('appinstalled',()=>{pede=null;marca(1);jaTem();tabs();if(cel)scrollTo(0,0)});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script></body></html>

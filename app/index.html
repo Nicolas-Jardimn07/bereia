@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Bereia estudo bíblico</title>
 <meta name="description" content="Leia, compare versões, consulte o hebraico e o grego e escreva seus estudos da Bíblia.">
 <script>if(location.pathname.endsWith('/app'))location.replace('/app/')</script><link rel="stylesheet" href="f/fontes.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icone-180.png"><meta name="theme-color" content="#5a1238">
@@ -111,13 +111,56 @@ textarea{field-sizing:content}
 @media(max-width:860px){main{display:flex;flex-direction:column}#ler{flex:1}#lado{border:0;flex:none}#so{display:block}main:not(.ld) #pn{display:none}main.ld #ler{display:none}main.ld #lado{flex:1}main:not(.ld) .tabs button[aria-selected=true]{background:none;color:var(--mut)}main:not(.ld) .tabs #so{background:var(--acc);color:var(--on)}
 .tabs{order:2;scrollbar-width:none;border:0;border-top:1px solid var(--line);padding:7px 10px}}
 @media(max-width:480px){.eb{gap:4px}.eb .st{font-size:13px}.sg button{padding:0 10px}.eb .pri{padding:0 14px}#bls{padding:18px 18px 24px}.fc{padding:16px 18px 12px}.fc .ti{font-size:28px}.top{padding:9px 12px;gap:10px}.top h1{font-size:21px}.bar{padding:9px 12px;gap:6px}.nav button{padding:0 9px}.nav #ab{font-size:18px;padding:0 4px}#bv,#bo,#ba{padding:0 10px}.nav #ant,.nav #pro{display:none}.tabs button{padding:0 11px}}
+
+.fimc,#folha,#veu,.subs,.soc{display:none}
+@media(max-width:860px){
+body{-webkit-tap-highlight-color:transparent}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:5px 8px 6px;background:var(--side)}
+main .tabs button{display:grid;justify-items:center;gap:1px;padding:4px 0 3px;min-height:52px;border-radius:14px;font-size:13px;line-height:1.2;color:var(--mut)!important;background:none!important}
+main .tabs button svg{width:56px;height:28px;padding:3px 0;border-radius:99px;transition:background .15s}
+main .tabs button[aria-selected=true]{color:var(--ink)!important}main .tabs button[aria-selected=true] svg{background:var(--acc);color:var(--on)}
+body:not(.f-outra) .top{display:none}body.f-outra:not(.f-busca) .top form{display:none}.f-busca .top h1{display:none}
+.top,.bar{min-height:58px;padding:8px 12px;gap:8px}.top form{max-width:none}
+.bar{--sb:#ffffff70;--sf:#ffffff1a;--sc:#efd3e0;--sk:#fff;--so:#5a1238;background:var(--top);color:#fff;border:0;gap:5px}
+.bar .nav{border:0;background:none;flex:0 1 auto}.nav #ant,.nav #pro,#ba{display:none}.nav #ab{font-size:20px;padding:0 6px}
+.nav button:hover:enabled{background:none}.bar [aria-expanded=true]{background:#ffffff24!important}
+#bv{border-color:#ffffff50;min-height:38px;padding:0 11px;font-size:13.500px;flex:none}#bv svg{display:none}#bv:hover{background:none!important}
+#bo{border-color:#ffffff50;min-height:38px;width:44px;padding:0;justify-content:center;font-size:0;flex:none}#bo::before{content:"αβ";font:700 19px/1 var(--read)}#bo[aria-pressed=true]{background:#fff;color:#5a1238;border-color:#fff}
+.bar #vol{margin:0;width:38px}.bar .sw{margin-left:auto;transform-origin:right}
+.rol{padding:20px 18px 40px}#txt h2{font-size:32px}#txt .v:hover:not(.on){background:none}
+.rf [data-r]{padding:6px 1px}.rf .mais{padding:5px 11px}
+.il{counter-reset:pal;gap:6px}.w{counter-increment:pal;padding:6px 10px}.w small::before{content:counter(pal);display:inline-block;margin-right:7px;color:var(--ink);font-weight:700}
+.fimc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.fimc button{border:1px solid var(--line);background:none;border-radius:14px;min-height:62px;padding:8px 14px;text-align:left;font:700 18px/1.25 var(--read)}.fimc button:last-child{text-align:right;grid-column:2}.fimc small{display:block;font:13px var(--ui);color:var(--mut)}
+#veu{position:fixed;inset:0;z-index:20;background:#0007}body:has(#fl0:not([hidden])) #veu,body:has(#mi:not([hidden])) #veu{display:block}
+.fl,#mi{position:fixed;z-index:21;top:auto!important;left:0!important;right:0;bottom:0;width:auto;max-height:88%;border-radius:22px 22px 0 0;border-width:1px 0 0;padding:20px 18px 26px;overscroll-behavior:contain;animation:sobe .2s ease-out}#mi{padding:12px 10px 20px;overflow:auto}#mi button{min-height:58px;font-size:16px}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+.fl #fil{position:sticky;top:-20px;z-index:2;min-height:48px;box-shadow:0 0 0 12px var(--card)}.gb{grid-template-columns:repeat(3,minmax(0,1fr))}.gb button{min-height:58px;padding:7px 8px}.gb span{font-size:12.500px}.gc{grid-template-columns:repeat(5,1fr)}.gc button{min-height:54px}.aj{padding:11px 0}.fl .btn{min-height:46px}.vz{padding:13px 8px}
+#folha{position:fixed;z-index:10;left:0;right:0;bottom:0;height:56%;flex-direction:column;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -10px 34px #0003;transition:height .2s ease-out;overflow:hidden}
+.f-folha #folha{display:flex;animation:sobe .2s ease-out}#folha.gde{height:93%}.f-folha #txt{padding-bottom:62vh}
+#fh{flex:none;display:flex;align-items:center;gap:4px;padding:16px 10px 6px;position:relative;touch-action:none}#fh::before{content:"";position:absolute;top:7px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:var(--mut);opacity:.5}
+#fh b{flex:1;font:700 22px/1.2 var(--read);padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fh .ico{width:44px;height:44px}
+#fp{padding:6px 18px 34px}#fp>h2:first-child,#fp .pt h2,#fp [data-a=pvolta],#fp .tx0{display:none}#fp .pt .v{margin:0 -8px;padding:5px 8px}#fp h3{margin-top:18px}
+#fp .soc{display:inline-flex;align-items:center}#fp .acs{flex-wrap:nowrap;gap:7px;justify-content:space-between}#fp .acs .btn{padding:0 13px;min-height:44px;flex:none}#fp .acs .cor{width:36px;height:36px;flex:none}#fp .acs .cl0{display:none}#fp .acs .cu{display:inline}
+.subs{display:flex;gap:4px;margin:14px -18px 12px;padding:0 14px;border-bottom:1px solid var(--line)}.subs button{flex:1 1 auto;border:0;background:none;min-height:46px;padding:0 4px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}.subs [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+#fp .sc{display:none}#fp .sc>h3:first-child{display:none}#fp[data-sub=refs] .s-refs,#fp[data-sub=orig] .s-orig,#fp[data-sub=vers] .s-vers,#fp[data-sub=nota] .s-nota{display:block}#fp textarea{min-height:120px}
+.k{min-height:138px;padding:16px}.k b{font-size:24px}.cap h2{font-size:30px}.pn .btn{min-height:44px}
+.eb{top:-20px;margin-top:-20px;gap:5px}.eb .st{font-size:12.500px;flex:1 1 0}.eb .sg button{min-height:38px;white-space:nowrap}.bh{top:-41px}.bh button{width:44px;height:42px}.to{justify-content:space-between;margin-right:-7px}.to button{width:40px;height:40px}
+#bls{margin:0 -6px}.in{height:28px}.in svg{top:2px}.an{grid-template-columns:22px minmax(0,1fr) 42px}.an button{height:42px}.lk{min-height:44px}.te2 select{min-height:42px}
+.ad{bottom:-40px;margin-bottom:-40px;padding-right:0;padding-bottom:10px}.tec .tabs{display:none}.tec.f-outra:not(.f-busca) .top{display:none}.tec #pn:not(:has(.ad :focus)) .ad{display:none}.tec #folha{height:100%;border-radius:0}
+#av{top:68px;width:calc(100vw - 32px);max-width:480px;z-index:30;justify-content:space-between}.eb .st{display:none}#pn:has(.eb) .eb{justify-content:space-between}
+#fp>.row:has([data-a=pabre]){position:sticky;top:-6px;z-index:2;background:var(--card);margin:0 -18px 6px!important;padding:6px 18px 10px;border-bottom:1px solid var(--line)}#fp [data-a=pante],#fp [data-a=pprox]{width:48px;font-size:20px;padding:0}#fp [data-a=pabre]{margin-left:auto}
+.gb span{letter-spacing:-.015em}.gb button{padding:7px}
+}
+@media(max-width:380px){.eb .sg button{padding:0 8px!important;font-size:14px}.eb .pri{padding:0 12px!important}.eb .ico{width:36px}}
+@media(max-width:480px){.bar{padding:8px 10px;gap:5px}}
+.cu{display:none}
 </style>
 <main id="m"><section id="ler" aria-label="Leitura">
 <div class="bar"><div class="nav"><button id="ant" aria-label="Capítulo anterior">‹</button><button id="ab" aria-expanded="false" aria-label="Escolher livro e capítulo"><span id="onde">Romanos 1</span><svg width="11" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="m1 1 5 5 5-5"/></svg></button><button id="pro" aria-label="Próximo capítulo">›</button></div>
 <button id="bv" aria-expanded="false" aria-label="Escolher versão"></button><button id="vol" class="ico fim" aria-label="Voltar à passagem anterior" title="Voltar à passagem anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h9a5 5 0 0 1 0 10H8"/></svg></button><button id="bo" aria-pressed="false">Original</button><button id="ba" aria-expanded="false" aria-label="Ajustes de leitura">Aa</button></div>
 <div class="rol" id="txt" tabindex="-1"><p>Abrindo Romanos…</p></div><div class="fl" id="fl0" hidden></div></section>
 <section id="lado" aria-label="Painel de estudo"><div class="tabs" role="tablist" id="tabs"></div><div class="rol pn" id="pn" tabindex="-1"></div></section></main>
-<div id="pop" hidden role="tooltip"></div><button id="sf" hidden></button><div id="mi" hidden role="menu" aria-label="Adicionar ao estudo"></div><div id="av" hidden role="status"></div>
+<section id="folha" aria-label="Detalhes"><div id="fh"><button class="ico" id="fvo" aria-label="Voltar"></button><b id="ftt"></b><button class="ico" id="fgd" aria-label="Aumentar"></button><button class="ico" id="ffe" aria-label="Fechar"></button></div><div class="rol pn" id="fp" tabindex="-1"></div></section><div id="veu"></div><div id="pop" hidden role="tooltip"></div><button id="sf" hidden></button><div id="mi" hidden role="menu" aria-label="Adicionar ao estudo"></div><div id="av" hidden role="status"></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -168,50 +211,73 @@ async function le(rola){
   const {b,c}=P;$('onde').textContent=NM[b]+' '+c;$('bv').innerHTML=VER[D.ver][0]+'<svg width="11" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2"><path d="m1 1 5 5 5-5"/></svg>';
   $('ant').disabled=!b&&c==1;$('pro').disabled=b==65&&c==22;$('vol').hidden=!hist.length;$('bo').setAttribute('aria-pressed',D.grego);document.documentElement.style.setProperty('--fs',D.fs+'px');const C=capi(b,c);
   if(!C){$('txt').innerHTML=`<p>${falha?'Não consegui carregar os outros livros. Recarregue a página.':'Carregando a Bíblia…'}</p>`;return}
-  const R=await refsDe(b);if(P.b!=b||P.c!=c)return;
+  if(cel()){const o=$('onde');if(o.scrollWidth>o.clientWidth+1)o.textContent=AB[b]+' '+c}
+  const lim=cel()?4:8,R=await refsDe(b);if(P.b!=b||P.c!=c)return;
   if(D.grego&&!IL[b])il(b).then(()=>{if(P.b==b)le(true)},()=>{ILp['e'+b]=1;if(P.b==b)le()});
   $('txt').className='rol'+(D.verRefs?'':' sr');
-  $('txt').innerHTML=`<h2>${NM[b]} ${c}</h2><p class="vr">${VER[qual(b)][1]}${qual(b)!=D.ver?`. A ${VER[D.ver][0]} só tem o Novo Testamento.`:''}</p>`+C.map((t,i)=>{const v=i+1,k=id(b,c,v),M=D.refs[k]||[],L=(R[c-1]?.[i]||'').split(' ').filter(x=>x&&!M.includes(x)),top=L.slice(0,8).sort(ord),cor=D.cores[k];
+  $('txt').innerHTML=`<h2>${NM[b]} ${c}</h2><p class="vr">${VER[qual(b)][1]}${qual(b)!=D.ver?`. A ${VER[D.ver][0]} só tem o Novo Testamento.`:''}</p>`+C.map((t,i)=>{const v=i+1,k=id(b,c,v),M=D.refs[k]||[],L=(R[c-1]?.[i]||'').split(' ').filter(x=>x&&!M.includes(x)),top=L.slice(0,lim).sort(ord),cor=D.cores[k];
     const s=fala(b,esc(bom(t)));
-    return `<div class="v${v>=P.v&&v<=Math.max(P.v,P.e||0)?' on':''}" data-v="${v}"><button class="n" aria-label="Versículo ${v}">${v}</button>${cor?`<mark class="m${+cor}">${s}</mark>`:s}${D.notas[k]?'<span class="nota">nota</span>':''} <span class="rf">${M.map(x=>lk(x,'meu')).concat(top.map(x=>lk(x))).join('; ')}${L.length>8?`<button class="mais" data-m="${v}">+${L.length-8}</button>`:''}</span>${D.grego?palavras(v):''}</div>`}).join('');
+    return `<div class="v${v>=P.v&&v<=Math.max(P.v,P.e||0)?' on':''}" data-v="${v}"><button class="n" aria-label="Versículo ${v}">${v}</button>${cor?`<mark class="m${+cor}">${s}</mark>`:s}${D.notas[k]?'<span class="nota">nota</span>':''} <span class="rf">${M.map(x=>lk(x,'meu')).concat(top.map(x=>lk(x))).join('; ')}${L.length>lim?`<button class="mais" data-m="${v}">+${L.length-lim}</button>`:''}</span>${D.grego?palavras(v):''}</div>`}).join('')+`<div class="fimc">${b||c>1?`<button data-ps="-1"><small>Anterior</small>${c>1?NM[b]+' '+(c-1):NM[b-1]}</button>`:''}${b<65||c<22?`<button data-ps="1"><small>Próximo</small>${c<CAPS[b]?NM[b]+' '+(c+1):NM[b+1]}</button>`:''}</div>`;
   if(rola){const e=$('txt').querySelector('.on');P.v>1&&e?e.scrollIntoView({block:'center'}):$('txt').scrollTop=0}
 }
-function vai(b,c,v=1,h=true){if(h){hist.push({b:P.b,c:P.c,v:P.v});if(hist.length>60)hist.shift()}Object.assign(P,{b,c,v,e:0});grava();le(true);if(aba=='versiculo')painel()}
+function vai(b,c,v=1,h=true){fechaF();if(h){hist.push({b:P.b,c:P.c,v:P.v});if(hist.length>60)hist.shift()}Object.assign(P,{b,c,v,e:0});grava();le(true);if(aba=='versiculo')painel()}
 function pinta(){$('txt').querySelectorAll('.v').forEach(e=>e.classList.toggle('on',+e.dataset.v>=P.v&&+e.dataset.v<=Math.max(P.v,P.e||0)))}
-function escolhe(v,abre,junto){if(junto&&v!=P.v){const a=Math.min(P.v,v),z=Math.max(P.v,P.e||0,v);P.v=a;P.e=v>a?v:z}else{P.v=v;P.e=0}grava();pinta();const x=$('bci');if(aba=='estudos'&&x&&!abre&&innerWidth>860){rotUs();return}aba='versiculo';painel(true);if(abre)$('m').classList.add('ld')}
+function escolhe(v,abre,junto){const ant0=P.v;if(junto&&v!=P.v){const a=Math.min(P.v,v),z=Math.max(P.v,P.e||0,v);P.v=a;P.e=v>a?v:z}else{P.v=v;P.e=0}grava();pinta();const x=$('bci');if(aba=='estudos'&&x&&!abre&&innerWidth>860){rotUs();return}if(cel()){if(abre)sub='refs';else if(!junto&&temF()&&aba=='versiculo'&&ant0==v)return fechaF();mostra('versiculo');return}aba='versiculo';painel(true);if(abre)$('m').classList.add('ld')}
+// ---- celular: folha por cima da leitura, barra de baixo e botão voltar do aparelho
+const mc=matchMedia('(max-width:860px)'),cel=()=>mc.matches,FS={versiculo:1,passagem:1,palavra:1},SHR='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="10" r="2.300"/><circle cx="15" cy="4.500" r="2.300"/><circle cx="15" cy="15.500" r="2.300"/><path d="m7 8.900 6-3.300M7 11.100l6 3.300"/></svg>';
+let tela='ler',sub='refs',pilha=[],yL=0,fundo=0,espera=false;
+const PN=()=>$(cel()&&FS[aba]?'fp':'pn'),temF=()=>document.body.classList.contains('f-folha');
+const antes=()=>{if(cel()&&temF())pilha.push({aba,pal,pas,v:P.v,e:P.e,y:$('fp').scrollTop})};
+function fechaF(){if(!temF())return;document.body.classList.remove('f-folha');$('folha').classList.remove('gde');pilha=[];aba=tela=='ler'?'versiculo':tela}
+function voltaF(){const x=pilha.pop();if(!x)return fechaF();aba=x.aba;pal=x.pal;pas=x.pas;P.v=x.v;P.e=x.e;pinta();painel(true);requestAnimationFrame(()=>requestAnimationFrame(()=>$('fp').scrollTop=x.y))}
+function abreF(){const n=!temF();document.body.classList.add('f-folha');if(n){pilha=[];requestAnimationFrame(()=>{const v=$('txt').querySelector('.v.on');if(!v||tela!='ler')return;const a=v.getBoundingClientRect(),t=$('txt').getBoundingClientRect().top+8,z=innerHeight*.44-10;if(a.bottom>z||a.top<t)$('txt').scrollBy({top:a.height>z-t?a.top-t:a.bottom>z?a.bottom-z:a.top-t,behavior:'smooth'})})}}
+function vesteT(){const c=cel(),b=document.body.classList;b.toggle('f-outra',c&&tela!='ler');b.toggle('f-busca',c&&tela=='busca');const d=c&&tela=='ler'?document.querySelector('.bar'):document.querySelector('.top');if($('tema').parentNode!=d)d.append($('tema'));if(c)$('ftt').textContent=aba=='passagem'&&pas?.length?(r=>NM[r.b]+' '+r.c)(de(pas.at(-1))):aba=='palavra'?'Palavra original':rot(vk(),1);$('fvo').hidden=!pilha.length}
+function irLer(){$('m').classList.remove('ld');if(!cel())return;const f=tela!='ler';tela='ler';if(temF())fechaF();aba='versiculo';barra();if(f)$('txt').scrollTop=yL}
+const fundoAgora=()=>!cel()?0:(!$('mi').hidden)+!!flu+(temF()?1+pilha.length:0)+(tela!='ler')+(tela=='estudos'&&!!(ed||lido||pend));
+function sincro(){if(espera)return;const n=fundoAgora();while(fundo<n)history.pushState({n:++fundo},'');if(fundo>n){espera=true;const d=n-fundo;fundo=n;history.go(d)}}
+addEventListener('popstate',()=>{if(espera){espera=false;sincro();return}if(!fundo)return;fundo--;document.activeElement?.blur?.();if(!$('mi').hidden)$('mi').hidden=true;else if(flu)fecha();else if(temF())voltaF();else if(tela=='estudos'&&(ed||lido||pend)){ed=lido=pend=null;foco=-1;relog='';painel(true)}else if(tela!='ler')irLer();setTimeout(sincro)});
+for(const n of['click','submit','pointerup'])addEventListener(n,()=>setTimeout(sincro));
+const IT={ler:'M10 5.500C8 4 5.500 3.700 2.500 4v11.500c3-.3 5.500 0 7.500 1.500 2-1.500 4.500-1.800 7.500-1.500V4C14.500 3.700 12 4 10 5.500ZM10 5.500V17',estudos:'M4 16.500l1-4L13.500 4a1.800 1.800 0 0 1 2.500 2.500L7.500 15l-3.500 1.500ZM11 17h6',busca:'M8.500 3.500a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12.300 12.300 17 17',ajustes:'M3 6h7M14 6h3M12 4v4M3 14h3M10 14h7M8 12v4'};
+function barra(){vesteT();$('tabs').innerHTML=[['ler','Leitura'],['estudos','Estudos'],['busca','Buscar'],['ajustes','Ajustes']].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tela==k}">${sv(IT[k])}${n}</button>`).join('')}
+{let y0=null,x0=0,dy=0;const h=$('fh'),F=$('folha');h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;dy=0;h.setPointerCapture(e.pointerId)});h.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;F.style.transform=dy>0?`translateY(${dy}px)`:''});const fim=()=>{if(y0==null)return;y0=null;F.style.transform='';const g=F.classList.contains('gde');if(dy>90)g?gde(false):fechaF();else if(dy<-30||Math.abs(dy)<5)gde(dy<-30||!g)};h.addEventListener('pointerup',fim);h.addEventListener('pointercancel',fim);
+const gde=v=>{F.classList.toggle('gde',v);$('fgd').innerHTML=sv(v?'m5 8 5 5 5-5':'m5 12 5-5 5 5');$('fgd').setAttribute('aria-label',v?'Diminuir':'Aumentar')};$('fgd').onclick=()=>gde(!F.classList.contains('gde'));$('ffe').onclick=fechaF;$('fvo').onclick=voltaF;
+// arrastar para o lado muda de capítulo
+let tx0=null,ty0=0,tt=0;$('txt').addEventListener('touchstart',e=>{const t=e.touches[0];tx0=cel()&&e.touches.length==1&&t.clientX>28&&t.clientX<innerWidth-28?t.clientX:null;ty0=t.clientY;tt=Date.now()},{passive:true});$('txt').addEventListener('touchend',e=>{if(tx0==null)return;const t=e.changedTouches[0],dx=t.clientX-tx0;tx0=null;if(Math.abs(dx)>80&&Math.abs(t.clientY-ty0)<45&&Date.now()-tt<600&&!String(getSelection()).trim())$(dx<0?'pro':'ant').click()},{passive:true})}
+let altM={};const teclado=()=>{const w=innerWidth;altM[w]=Math.max(altM[w]||0,innerHeight);const a=document.activeElement;document.body.classList.toggle('tec',cel()&&/^(TEXTAREA|INPUT)$/.test(a?.tagName)&&innerHeight<altM[w]*.78)};addEventListener('resize',teclado);document.addEventListener('focusin',teclado);document.addEventListener('focusout',()=>setTimeout(teclado,60));
+function encaixa(){const c=cel();document.body.classList.remove('f-folha');pilha=[];$(c?'pn':'fp').innerHTML='';(c?document.body:$('ler')).append($('fl0'));tela=c&&$('m').classList.contains('ld')&&!FS[aba]?aba:'ler';if(c&&tela=='ler')$('m').classList.remove('ld')}
 // ---- painel
 const TB=[['ler','Leitura'],['versiculo','Versículo'],['passagem','Passagem'],['palavra','Palavra'],['estudos','Estudos'],['busca','Busca']];
-function mostra(a,topo=true){aba=a;$('m').classList.add('ld');painel(topo)}
+function mostra(a,topo=true){if(cel()){if(FS[a]){aba=a;abreF();painel(topo);return}fechaF();if(tela=='ler')yL=$('txt').scrollTop;tela=a}aba=a;$('m').classList.add('ld');painel(topo)}
 function painel(topo){
   const ld=$('m').classList.contains('ld');
-  $('tabs').innerHTML=TB.map(([k,n])=>`<button role="tab" ${k=='ler'?'id="so"':''} data-t="${k}" aria-selected="${k=='ler'?false:aba==k}">${n}</button>`).join('');
-  const y=$('pn').scrollTop;({versiculo:pVers,passagem:pPas,palavra:pPal,estudos:pEst,busca:pBus})[aba]();$('pn').scrollTop=topo?0:y}
+  if(cel())barra();else{vesteT();$('tabs').innerHTML=TB.map(([k,n])=>`<button role="tab" ${k=='ler'?'id="so"':''} data-t="${k}" aria-selected="${k=='ler'?false:aba==k}">${n}</button>`).join('')}
+  const E0=PN(),y=E0.scrollTop;({versiculo:pVers,passagem:pPas,palavra:pPal,estudos:pEst,busca:pBus})[aba]();E0.scrollTop=topo?0:y}
 const CORES=['','Amarelo','Verde','Azul','Rosa'];
 async function pVers(){
   const k=vk(),bb=P.b;if(!IL[bb])il(bb).then(()=>{if(aba=='versiculo'&&P.b==bb&&document.activeElement?.id!='nota'&&document.activeElement?.id!='nr')painel()},()=>{ILp['e'+bb]=1});
   const R=await refsDe(P.b);if(aba!='versiculo'||k!=vk())return;
   const M=D.refs[k]||[],L=(R[P.c-1]?.[P.v-1]||'').split(' ').filter(x=>x&&!M.includes(x));
   const cit=[...D.estudos.filter(e=>acha(e.texto).some(x=>cobre(x.r,k))).map(e=>[e.titulo||'Sem título','m:'+e.id]),...prontos.filter(e=>acha(JSON.stringify(e.blocos)).some(x=>cobre(x.r,k))).map(e=>[e.titulo,'p:'+e.id])];
-  $('pn').innerHTML=`<h2>${rot(k,1)}</h2><p class="lit" style="font-size:20px">${fala(P.b,esc(texto(k)??''))}</p><div class="row" role="group" aria-label="Marcar versículo">${[1,2,3,4].map(i=>`<button class="cor m${i}" data-cor="${i}" aria-label="${CORES[i]}" aria-pressed="${D.cores[k]==i}"></button>`).join('')}<button class="btn" data-a="usa">Anotar em um estudo</button></div>
-  <h3><label for="nota">Minha nota</label></h3><textarea id="nota" rows="3" placeholder="Escreva sobre este versículo">${esc(D.notas[k]||'')}</textarea>
-  <h3>${heb(P.b)?'Em hebraico':'Em grego'}</h3>${palavras(P.v)}
-  ${comp?`<h3>Em outras versões</h3><ul class="lr">${Object.keys(VER).filter(x=>x!=qual(P.b)).map(x=>{const T=x=='blivre'?bib:tx[x];if(T&&!T[P.b])return'';const t=T?.[P.b][P.c-1][P.v-1];return `<li><strong>${VER[x][1]}</strong><span lang="${x=='orig'?(P.b<39?'hbo':'grc'):x=='kjv'?'en':x=='rv'?'es':'pt-BR'}"${x=='orig'&&P.b<39?' dir="rtl" style="display:block;font-size:1.25em"':''}>${T?esc(bom(t)):'Carregando…'}</span></li>`}).join('')}</ul>`:'<p style="margin-top:18px"><button class="btn" data-a="comp">Comparar versões</button></p>'}
-  <h3>Referências${L.length?` (${L.length+M.length})`:''}</h3><form id="fr" class="row"><input id="nr" aria-label="Adicionar referência" placeholder="Adicionar: Gn 3:15" size="18"><button class="btn">Adicionar</button></form>
-  <ul class="lr" style="margin-top:12px">${M.map(x=>`<li>${lk(x)}${fala(de(x).b,esc(texto(x,4)??'Carregando…'))} <button class="mais" data-tira="${x}">Remover</button></li>`).join('')}${L.map(x=>`<li>${lk(x)}${fala(de(x).b,esc(texto(x,4)??'Carregando…'))}</li>`).join('')}</ul>${L.length+M.length?'':'<p class="mut">Nenhuma referência na base para este versículo.</p>'}
-  ${cit.length?`<h3>Estudos que citam este versículo</h3>${cit.map(([t,i])=>`<button class="it" data-e="${esc(i)}"><b>${esc(t)}</b></button>`).join('')}`:''}`}
+  PN().innerHTML=`<h2>${rot(k,1)}</h2><p class="lit tx0" style="font-size:20px">${fala(P.b,esc(texto(k)??''))}</p><div class="row acs" role="group" aria-label="Marcar versículo">${[1,2,3,4].map(i=>`<button class="cor m${i}" data-cor="${i}" aria-label="${CORES[i]}" aria-pressed="${D.cores[k]==i}"></button>`).join('')}<button class="btn" data-a="usa"><span class="cl0">Anotar em um estudo</span><span class="cu">Estudo</span></button><button class="btn soc" data-a="envia" aria-label="Compartilhar versículo">${SHR}</button></div><div class="subs" role="group" aria-label="Sobre o versículo">${[['refs','Referências'],['orig','Original'],['vers','Versões'],['nota','Nota']].map(([q,n])=>`<button data-sub="${q}" aria-pressed="${sub==q}">${n}</button>`).join('')}</div>
+  <div class="sc s-nota"><h3><label for="nota">Minha nota</label></h3><textarea id="nota" rows="3" placeholder="Escreva sobre este versículo">${esc(D.notas[k]||'')}</textarea></div>
+  <div class="sc s-orig"><h3>${heb(P.b)?'Em hebraico':'Em grego'}</h3>${palavras(P.v)}</div>
+  <div class="sc s-vers">${comp?`<h3>Em outras versões</h3><ul class="lr">${Object.keys(VER).filter(x=>x!=qual(P.b)).map(x=>{const T=x=='blivre'?bib:tx[x];if(T&&!T[P.b])return'';const t=T?.[P.b][P.c-1][P.v-1];return `<li><strong>${VER[x][1]}</strong><span lang="${x=='orig'?(P.b<39?'hbo':'grc'):x=='kjv'?'en':x=='rv'?'es':'pt-BR'}"${x=='orig'&&P.b<39?' dir="rtl" style="display:block;font-size:1.25em"':''}>${T?esc(bom(t)):'Carregando…'}</span></li>`}).join('')}</ul>`:'<p style="margin-top:18px"><button class="btn" data-a="comp">Comparar versões</button></p>'}</div>
+  <div class="sc s-refs"><h3>Referências${L.length?` (${L.length+M.length})`:''}</h3><form id="fr" class="row"><input id="nr" aria-label="Adicionar referência" placeholder="Adicionar: Gn 3:15" size="18"><button class="btn">Adicionar</button></form>
+  <ul class="lr" style="margin-top:12px">${M.map(x=>`<li>${lk(x)}${fala(de(x).b,esc(texto(x,4)??'Carregando…'))} <button class="mais" data-tira="${x}">Remover</button></li>`).join('')}${L.map(x=>`<li>${lk(x)}${fala(de(x).b,esc(texto(x,4)??'Carregando…'))}</li>`).join('')}</ul>${L.length+M.length?'':'<p class="mut">Nenhuma referência na base para este versículo.</p>'}</div>
+  ${cit.length?`<h3>Estudos que citam este versículo</h3>${cit.map(([t,i])=>`<button class="it" data-e="${esc(i)}"><b>${esc(t)}</b></button>`).join('')}`:''}`;PN().dataset.sub=sub}
 const cobre=(r,k)=>{const a=de(r),b=de(k);return a.b==b.b&&a.c==b.c&&a.v<=b.v&&b.v<=a.e};
 function pPas(){
-  if(!pas){$('pn').innerHTML='<h2>Passagem ao lado</h2><p>Clique em uma referência azul para abrir o capítulo aqui, sem sair da sua leitura.</p>';return}
+  if(!pas){PN().innerHTML='<h2>Passagem ao lado</h2><p>Clique em uma referência azul para abrir o capítulo aqui, sem sair da sua leitura.</p>';return}
   const r=de(pas.at(-1)),C=capi(r.b,r.c);
-  $('pn').innerHTML=`<div class="row" style="margin-bottom:16px"><button class="btn" data-a="pvolta" ${pas.length<2?'disabled':''}>Voltar</button><button class="btn" data-a="pante" ${r.c<2?'disabled':''} aria-label="Capítulo anterior">‹</button><button class="btn" data-a="pprox" ${r.c>=CAPS[r.b]?'disabled':''} aria-label="Próximo capítulo">›</button><button class="btn pri" data-a="pabre">Abrir na leitura</button></div><div class="pt"><h2>${NM[r.b]} ${r.c}</h2><p class="vr">${VER[qual(r.b)][1]}</p>${C?C.map((t,i)=>`<div class="v${i+1>=r.v&&i+1<=r.e?' on':''}" style="cursor:auto"><span class="n">${i+1}</span>${fala(r.b,esc(bom(t)))}</div>`).join(''):'<p>Carregando a Bíblia…</p>'}</div>`;
-  requestAnimationFrame(()=>r.v>1&&aba=='passagem'&&$('pn').querySelector('.on')?.scrollIntoView({block:'center'}))}
-function abre(s){pas=(pas||[]).filter((x,i,a)=>i>a.length-40);if(pas.at(-1)!=s)pas.push(s);some(true);mostra('passagem')}
+  PN().innerHTML=`<div class="row" style="margin-bottom:16px"><button class="btn" data-a="pvolta" ${pas.length<2?'disabled':''}>Voltar</button><button class="btn" data-a="pante" ${r.c<2?'disabled':''} aria-label="Capítulo anterior">‹</button><button class="btn" data-a="pprox" ${r.c>=CAPS[r.b]?'disabled':''} aria-label="Próximo capítulo">›</button><button class="btn pri" data-a="pabre">Abrir na leitura</button></div><div class="pt"><h2>${NM[r.b]} ${r.c}</h2><p class="vr">${VER[qual(r.b)][1]}</p>${C?C.map((t,i)=>`<div class="v${i+1>=r.v&&i+1<=r.e?' on':''}" style="cursor:auto"><span class="n">${i+1}</span>${fala(r.b,esc(bom(t)))}</div>`).join(''):'<p>Carregando a Bíblia…</p>'}</div>`;
+  requestAnimationFrame(()=>r.v>1&&aba=='passagem'&&PN().querySelector('.on')?.scrollIntoView({block:'center'}))}
+function abre(s,seg){if(!seg)antes();pas=(pas||[]).filter((x,i,a)=>i>a.length-40);if(pas.at(-1)!=s)pas.push(s);some(true);mostra('passagem')}
 function pPal(){
-  if(!pal){$('pn').innerHTML='<h2>Palavra original</h2><p>Clique em uma palavra em hebraico ou grego para ver o significado, a gramática e onde mais ela aparece.</p><button class="btn pri" data-a="gr">Ver este capítulo palavra por palavra</button>';return}
+  if(!pal){PN().innerHTML='<h2>Palavra original</h2><p>Clique em uma palavra em hebraico ou grego para ver o significado, a gramática e onde mais ela aparece.</p><button class="btn pri" data-a="gr">Ver este capítulo palavra por palavra</button>';return}
   const w=wd(pal.b,pal.c,pal.v)?.[pal.i],h=heb(pal.b),K=h?'h':'g';if(!w)return;const x=LEX[K]?.[w[3]],lg=h?'hbo':'grc';
   if(!LEX[K])lexico(K).then(()=>{if(aba=='palavra')painel()},()=>{const e=$('lxc');if(e)e.textContent='Não consegui carregar o dicionário.'});
   const oc=x?x[5].split(' ').filter(Boolean):[];
-  $('pn').innerHTML=`<p class="gr" lang="${lg}">${esc(w[0].replace(/[.,·;׃־]+$/,''))}</p><p class="mut">${esc(w[1])}, em ${lk(id(pal.b,pal.c,pal.v))}</p><p><b>Ao pé da letra:</b> ${esc(w[2])}<br><b>Forma:</b> ${esc(IL[pal.b].m[w[4]])}</p>${w[2].includes('(obj.)')?'<p class="mut">(obj.) marca o objeto direto. É uma partícula do hebraico sem palavra equivalente em português.</p>':''}
+  PN().innerHTML=`<p class="gr" lang="${lg}">${esc(w[0].replace(/[.,·;׃־]+$/,''))}</p><p class="mut">${esc(w[1])}, em ${lk(id(pal.b,pal.c,pal.v))}</p><p><b>Ao pé da letra:</b> ${esc(w[2])}<br><b>Forma:</b> ${esc(IL[pal.b].m[w[4]])}</p>${w[2].includes('(obj.)')?'<p class="mut">(obj.) marca o objeto direto. É uma partícula do hebraico sem palavra equivalente em português.</p>':''}
   ${x?`<h3>Verbete ${w[3]}</h3><p style="font:20px/1.5 var(--read)"><span lang="${lg}">${esc(x[0])}</span> <i>${esc(x[1])}</i><br>${esc(x[2])}</p><h3>Onde aparece</h3><p>${x[3].toLocaleString('pt-BR')} ${x[3]==1?'vez':'vezes'} no ${h?'Antigo':'Novo'} Testamento, mais em ${NM[x[4]]}.${x[6]?'':' A lista mostra as primeiras 250 passagens.'}</p><p style="font:17px/1.9 var(--read)">${oc.map(o=>lk(o)).join('; ')}</p>`:`<p id="lxc">${LEX[K]?'':'Carregando o dicionário…'}</p>`}
   <p class="mut">Tradução feita por programa: cada vocábulo foi traduzido e a gramática do original foi aplicada a ele. Ainda sem revisão de especialista.</p>`}
 // ---- estudos
@@ -322,7 +388,7 @@ $('ant').onclick=()=>passo(-1);$('pro').onclick=()=>passo(1);
 const GR=[['Lei',0,4],['História de Israel',5,16],['Poesia e sabedoria',17,21],['Profetas maiores',22,26],['Profetas menores',27,38],['Evangelhos e Atos',39,43],['Cartas de Paulo',44,56],['Outras cartas e Apocalipse',57,65]],GC=[0,1,2,3,4,5,0,6];
 const fl=$('fl0');let flu='';
 function fecha(){fl.hidden=true;flu='';for(const i of['ab','bv','ba'])$(i).setAttribute('aria-expanded',false)}
-function flutua(q,arg){if(flu==q&&arg===undefined)return fecha();flu=q;for(const i of['ab','bv','ba'])$(i).setAttribute('aria-expanded',i==q);fl.hidden=false;fl.scrollTop=0;
+function flutua(q,arg){if(flu==q&&arg===undefined)return fecha();flu=q;for(const i of['ab','bv','ba'])$(i).setAttribute('aria-expanded',i==q);fl.hidden=false;fl.scrollTop=0;if(cel()&&q=='ab'&&!(arg>=0))requestAnimationFrame(()=>fl.querySelector('.at')?.scrollIntoView({block:'center'}));
   if(q=='ab')fl.innerHTML=arg>=0?`<div class="row" style="margin-bottom:14px"><button class="btn" data-livros>Livros</button><h2 style="font:700 26px/1.1 var(--read)">${NM[arg]}</h2></div><div class="gc">${Array.from({length:CAPS[arg]},(_,i)=>`<button data-cap="${arg}.${i+1}"${arg==P.b&&i+1==P.c?' class="at" aria-current="true"':''}>${i+1}</button>`).join('')}</div>`
     :`<input id="fil" aria-label="Filtrar livro" placeholder="Digite o nome do livro" style="width:100%" autocomplete="off">`+GR.map(([n,a,z],g)=>`<div class="gg"><h3>${n}</h3><div class="gb">${NM.slice(a,z+1).map((x,i)=>`<button class="g${GC[g]}${a+i==P.b?' at':''}" data-liv="${a+i}"><b>${AB[a+i]}</b><span>${x}</span></button>`).join('')}</div></div>`).join('');
   if(q=='bv')fl.innerHTML=Object.entries(VER).map(([k,v])=>`<button class="vz" data-ver="${k}" aria-pressed="${D.ver==k}"><b style="${v[0].length>7?'font-size:14px':''}">${v[0]}</b><span style="font-weight:600">${v[1]}</span><span class="mut">${v[2]}</span></button>`).join('');
@@ -338,21 +404,23 @@ async function compara(){comp=true;painel();for(const k of Object.keys(VER))if(k
 fl.addEventListener('input',e=>{if(e.target.id!='fil')return;const q=sem(e.target.value).replace(/\s/g,'');fl.querySelectorAll('.gg').forEach(g=>{let n=0;g.querySelectorAll('[data-liv]').forEach(b=>{const i=+b.dataset.liv,s=!q||sem(NM[i]).replace(/\s/g,'').includes(q)||sem(AB[i]).startsWith(q);b.hidden=!s;n+=s});g.hidden=!n})});
 fl.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='fil'){const b=[...fl.querySelectorAll('[data-liv]')].find(x=>!x.hidden);if(b)flutua('ab',+b.dataset.liv)}});
 $('vol').onclick=()=>{const h=hist.pop();if(h)vai(h.b,h.c,h.v,false)};
-$('fb').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const r=acha(q)[0];if(r&&r.i==0){const x=de(r.r);$('m').classList.remove('ld');vai(x.b,x.c,x.v);aba='versiculo';painel(true);return}const m=/^((?:[123]\s?)?\p{L}{2,}(?:\s\p{L}+)*)\.?\s?(\d{1,3})$/u.exec(q),b=m&&livro(m[1]);if(m&&b!==undefined&&+m[2]>=1&&+m[2]<=CAPS[b]){$('m').classList.remove('ld');vai(b,+m[2]);return}busca={q,f:busca?.f||'tudo'};mostra('busca')};
+$('fb').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const r=acha(q)[0];if(r&&r.i==0){const x=de(r.r);irLer();vai(x.b,x.c,x.v);aba='versiculo';painel(true);return}const m=/^((?:[123]\s?)?\p{L}{2,}(?:\s\p{L}+)*)\.?\s?(\d{1,3})$/u.exec(q),b=m&&livro(m[1]);if(m&&b!==undefined&&+m[2]>=1&&+m[2]<=CAPS[b]){irLer();vai(b,+m[2]);return}busca={q,f:busca?.f||'tudo'};mostra('busca')};
 document.addEventListener('click',e=>{const t=e.target,g=s=>t.closest?.(s);let x;
-  if(flu&&!g('#fl0,#ab,#bv,#ba,#tema')&&t.isConnected)fecha();
+  if(flu&&!g('#fl0,#ab,#bv,#ba,#tema,[data-t=ajustes]')&&t.isConnected)fecha();
   if(g('#tema')){troca(escuro()?'claro':'escuro');return}
   if(x=g('[data-liv]')){flutua('ab',+x.dataset.liv);return}if(g('[data-livros]')){flutua('ab',-1);return}
   if(x=g('[data-cap]')){const[b,c]=x.dataset.cap.split('.').map(Number);fecha();vai(b,c);return}
   if(x=g('[data-ver]')){versao(x.dataset.ver);return}
   if(x=g('[data-fs]')){D.fs=Math.max(15,Math.min(32,D.fs+ +x.dataset.fs));grava();le();return}
+  if(x=g('[data-ps]')){passo(+x.dataset.ps);return}
   if(g('#tr')){D.verRefs=!D.verRefs;grava();le();flutua('ba',1);return}
-  if(g('#bo')){D.grego=!D.grego;grava();le(true);return}
+  if(g('#bo')){D.grego=!D.grego;if(cel())aviso(D.grego?'Original ligado: '+(heb(P.b)?'hebraico':'grego')+' palavra por palavra.':'Original desligado.');grava();le(true);return}
   if(g('#tg')){D.grego=!D.grego;grava();le(true);flutua('ba',1);return}
   if(x=g('button[data-tema]')){troca(x.dataset.tema);return}
   if(x=g('[data-r]')){e.preventDefault();abre(x.dataset.r);return}
-  if(x=g('[data-t]')){if(x.dataset.t=='ler'){$('m').classList.remove('ld');le(true)}else mostra(x.dataset.t);return}
-  if(x=g('[data-w]')){const[b,c,v,i]=x.dataset.w.split('.').map(Number);pal={b,c,v,i};P.v=v;grava();$('txt').querySelectorAll('.w.on').forEach(e=>e.classList.remove('on'));$('txt').querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.dataset.v==v));$('txt').querySelector(`[data-w="${x.dataset.w}"]`)?.classList.add('on');mostra('palavra');return}
+  if(x=g('[data-t]')){if(x.dataset.t=='ler'){if(cel())irLer();else{$('m').classList.remove('ld');le(true)}}else if(x.dataset.t=='ajustes')flutua('ba',1);else{mostra(x.dataset.t);if(cel()&&x.dataset.t=='busca'&&!busca)$('q').focus()}return}
+  if(x=g('[data-w]')){if(x.closest('#fp'))antes();else if(temF())fechaF();const[b,c,v,i]=x.dataset.w.split('.').map(Number);pal={b,c,v,i};P.v=v;grava();$('txt').querySelectorAll('.w.on').forEach(e=>e.classList.remove('on'));$('txt').querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.dataset.v==v));$('txt').querySelector(`[data-w="${x.dataset.w}"]`)?.classList.add('on');mostra('palavra');return}
+  if(x=g('button[data-sub]')){sub=x.dataset.sub;$('fp').dataset.sub=sub;$('fp').querySelectorAll('button[data-sub]').forEach(y=>y.setAttribute('aria-pressed',y==x));if(sub=='vers'&&!comp)compara();return}
   if(x=g('[data-m]')){escolhe(+x.dataset.m,true);return}
   if(x=g('#txt .v')){if(e.shiftKey||!String(getSelection()).trim())escolhe(+x.dataset.v,false,e.shiftKey);return}
   if(x=g('[data-cor]')){const k=vk();D.cores[k]==x.dataset.cor?delete D.cores[k]:D.cores[k]=+x.dataset.cor;grava();le();painel();return}
@@ -375,12 +443,12 @@ document.addEventListener('click',e=>{const t=e.target,g=s=>t.closest?.(s);let x
   neg:()=>{const t=ultimo;if(!t?.isConnected){aviso('Clique primeiro no texto que quer destacar.');return}const i=t.selectionStart,j=t.selectionEnd;t.focus();t.setRangeText(`**${t.value.slice(i,j)||'texto'}**`,i,j,'end');t.dispatchEvent(new Event('input',{bubbles:true}))},
   best:async()=>{try{await down.save({filename:(E.titulo||'estudo').replace(/[^\p{L}\d _-]/gu,'').trim().slice(0,60)+'.txt',data:(E.titulo||'')+'\n\n'+E.texto.replace(/\*\*/g,'')})}catch{aviso('O arquivo não foi baixado.')}},
   dupl:()=>{const{id:_,em:__,...z}=E;novo((E.titulo||'Sem título')+' (cópia)',E.blocos,{base:z.base,resumo:z.resumo,cor:z.cor});aviso('Cópia criada.')},modo:()=>{modo=modo=='edita'?'ve':'edita';painel(true)},
-  pvolta:()=>{pas.pop();painel()},pante:()=>abre(id(r.b,r.c-1,1)),pprox:()=>abre(id(r.b,r.c+1,1)),pabre:()=>{$('m').classList.remove('ld');vai(r.b,r.c,r.v)},
-  gr:()=>{D.grego=true;$('m').classList.remove('ld');le(true)},
+  pvolta:()=>{pas.pop();painel()},pante:()=>abre(id(r.b,r.c-1,1),1),pprox:()=>abre(id(r.b,r.c+1,1),1),pabre:()=>{irLer();vai(r.b,r.c,r.v)},
+  gr:()=>{D.grego=true;irLer();le(true)},
   copia:()=>{const p=prontos.find(z=>z.id==lido);novo(p.titulo+' (minha versão)',dePronto(p),{base:p.base,resumo:p.resumo,cor:+tom(p)[1]});aviso('Copiado para os seus estudos.')},
   cest:()=>copia((E.titulo?E.titulo+'\n\n':'')+E.texto,'Texto copiado.'),
   apaga:()=>{const i=D.estudos.indexOf(E);D.estudos.splice(i,1);ed=null;grava();painel(true);aviso('Estudo excluído.',()=>{D.estudos.splice(i,0,E);grava();painel()})},
-  cita:()=>{const b=trecho(alvo());if(b)poe(b)},usa:()=>leva(alvo()),
+  cita:()=>{const b=trecho(alvo());if(b)poe(b)},usa:()=>leva(alvo()),envia:async()=>{const t=`“${texto(alvo())}”\n${rot(alvo(),1)} (${VER[qual(P.b)][0]})`;if(navigator.share)try{await navigator.share({text:t})}catch{}else copia(t,'Versículo copiado.')},
   cbk:()=>copia(JSON.stringify(D),'Backup copiado. Cole em um arquivo .json.'),
   baixa:async()=>{try{const h=new Date(),n=`bereia-backup-${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}.json`;await down.save({filename:n,data:JSON.stringify(D,null,1)})}catch{aviso('O backup não foi baixado.')}}})[a]?.()});
 document.addEventListener('input',e=>{if(e.target.id=='nt')rotUs();const i=e.target.id,E=D.estudos.find(z=>z.id==ed);
@@ -417,6 +485,7 @@ if(e.target.id=='nota')le();if(e.target.id=='fl'){busca.f=e.target.value;painel(
     grava();le();painel(true);aviso('Backup restaurado e somado ao que já existia.',()=>{const o=JSON.parse(old);for(const k of['estudos','notas','cores','refs'])D[k]=o[k];grava();le();painel()})}).catch(()=>aviso('Este arquivo não é um backup válido.'))}});
 document.addEventListener('submit',e=>{if(e.target.id=='ft'){e.preventDefault();if(!$('nt').value.trim()){const b=trecho(alvo());if(b)poe(b);return}const x=acha($('nt').value)[0];if(!x){aviso('Não reconheci a referência. Tente assim: Rm 8:28-30');return}const b=trecho(x.r);if(b)poe(b);return}
   if(e.target.id!='fr')return;e.preventDefault();const r=acha($('nr').value)[0];if(!r){aviso('Não reconheci a referência. Tente assim: Gn 3:15');return}const k=vk();D.refs[k]=[...new Set([...(D.refs[k]||[]),r.r])];grava();le();painel()});
+$('fvo').innerHTML=sv('M12 4 6 10l6 6');$('ffe').innerHTML=sv('m5 5 10 10M15 5 5 15');$('fgd').innerHTML=sv('m5 12 5-5 5 5');encaixa();mc.addEventListener('change',()=>{encaixa();le(true);painel(true)});
 // ---- início
 (async()=>{
   try{const[x,p]=await Promise.all([pega('data/romanos.json'),pega('data/estudos.json')]);bib[RM]=x.texto;ref[RM]=x.refs;prontos=p}catch(e){console.error(e);$('txt').innerHTML='<p>Não consegui abrir os textos. Recarregue a página.</p>';return}
