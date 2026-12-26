@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bereia, estudo da Bíblia</title>
+<meta name="description" content="Estude a Bíblia com referências cruzadas, hebraico e grego palavra por palavra e um editor para os seus próprios estudos. Funciona no navegador e pode ser instalado no computador.">
+<meta property="og:title" content="Bereia, estudo da Bíblia"><meta property="og:description" content="Referências cruzadas, hebraico e grego palavra por palavra e espaço para os seus estudos."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icone-180.png"><meta name="theme-color" content="#5a1238">
+<link rel="stylesheet" href="/app/f/fontes.css">
+<style>
+:root{color-scheme:light dark;--read:"Gentium Book Plus",Georgia,serif;--ui:"Hanken Grotesk",system-ui,sans-serif;--bg:#fff;--ink:#22161d;--mut:#6f5c67;--line:#e4d7de;--wine:#5a1238;--acc:#6b1644;--on:#fff;--soft:#f7f1f4;--c1:#f7d8e5;--c2:#d6e6f5;--c3:#dcebd6}
+@media(prefers-color-scheme:dark){:root{--bg:#181216;--ink:#f1e8ec;--mut:#b9a7b1;--line:#42333e;--wine:#3d0c26;--acc:#f0a3c1;--on:#32101f;--soft:#211920;--c1:#58283e;--c2:#25405a;--c3:#2c4328}}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--ui);overflow-x:clip}
+h1,h2,h3{font-family:var(--read);line-height:1.1;margin:0;text-wrap:balance}p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(44px,7vw,92px) max(5vw,18px)}.w{max-width:1180px;margin:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:1.5px solid transparent;font:600 17px var(--ui);text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #a5c3ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{background:var(--wine);color:#fff}.hero nav{display:flex;align-items:center;gap:8px 26px;padding:18px max(5vw,18px);max-width:calc(1180px + 10vw);margin:auto}
+.hero nav b{font:700 27px/1 var(--read);margin-right:auto}.hero nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.hero nav .ap{border:1.5px solid #ffffff70;border-radius:99px;padding:9px 19px}.hero nav .ap:hover{background:#fff;color:#5a1238}
+.hero .w{padding:clamp(24px,3vw,40px) 0 clamp(40px,5vw,68px)}.hero .band{padding-block:0}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:13em;line-height:1.02}.hero .sub{font-size:clamp(18px,1.700vw,21px);max-width:35em;margin:20px 0 30px;color:#f3dfe8}
+.ac{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ac .p{background:#fff;color:#5a1238}.ac .p:hover{background:#ffe6f0}.ac .s{border-color:#ffffff80;color:#fff}.ac .s:hover{background:#ffffff1f}.nt{font-size:15px;color:#e8cbd8;margin-top:15px}
+.vs{margin-top:clamp(24px,3vw,36px);border-top:1px solid #ffffff38;padding-top:22px}.vs>p{font-size:16px;color:#e8cbd8}
+.ws{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:4px 10px;justify-content:flex-start;margin:10px 0 0}
+.ws button{border:0;background:none;color:#fff;border-radius:16px;padding:12px clamp(10px,1.500vw,20px);text-align:center;cursor:pointer;font:inherit;transition:background .15s}.ws button:hover,.ws [aria-pressed=true]{background:#ffffff1f}
+.ws b{display:block;font:400 clamp(33px,4.700vw,58px)/1.35 "SBL Hebrew","Noto Serif Hebrew","Times New Roman",serif}.ws i{display:block;font:italic 16px var(--read);color:#e8cbd8}.ws span{font-weight:600;font-size:17px}
+.dt{min-height:56px;margin-top:14px;font:19px/1.5 var(--read)}
+@media(min-width:900px){.ws{flex-wrap:nowrap;justify-content:space-between;gap:0;margin-inline:-14px}.ws button{padding:12px 14px}.ws b{font-size:clamp(33px,3.900vw,52px)}}
+@media(max-width:640px){.hero nav a:not(.ap){display:none}.ws{justify-content:center}}
+.hg{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}.hero .hg h1{font-size:clamp(40px,5.200vw,68px)}
+.an{margin:0;position:relative}.an svg{display:block;width:100%;height:auto;overflow:visible}.an text{fill:#f3dfe8;font:600 15px var(--ui)}.an .o{fill:#fff;font:700 21px var(--read)}
+.lv{fill:none;stroke-width:9;transition:stroke-width .3s,opacity .3s;opacity:.6}.lv.on{stroke-width:16;opacity:1}
+.fi{fill:none;stroke:#ffffff8c;stroke-width:1.500;stroke-dasharray:1;stroke-dashoffset:1;animation:tr 1s cubic-bezier(.4,0,.2,1) forwards}.br{fill:none;stroke:#fff;stroke-width:3.200;stroke-linecap:round;stroke-dasharray:.05 1.100;stroke-dashoffset:.06;opacity:0;animation:co 2.600s linear infinite}
+.pt,.rt{opacity:0;animation:ap .4s forwards}.so{fill:#fff}.ha{fill:none;stroke:#fff;transform-box:fill-box;transform-origin:center;animation:ha 2.400s ease-out infinite}
+.gi{animation:some .35s forwards}.an.pa *{animation-play-state:paused}
+@keyframes tr{to{stroke-dashoffset:0}}@keyframes co{0%{stroke-dashoffset:.06;opacity:1}92%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}@keyframes ap{to{opacity:1}}@keyframes ha{from{transform:scale(1);opacity:.8}to{transform:scale(3.200);opacity:0}}@keyframes some{to{opacity:0}}
+.an figcaption{display:flex;gap:14px;align-items:flex-start;margin-top:14px}.an figcaption p{font:18px/1.45 var(--read);min-height:5.900em;flex:1;color:#f3dfe8}.an figcaption b{display:block;color:#fff}
+.pz{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #ffffff70;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}.pz:hover{background:#ffffff1f}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.an{max-width:540px;width:100%;margin:12px auto 0}.an figcaption p{min-height:7.300em}.an text{font-size:18px}.an .o{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.fi{stroke-dashoffset:0}.pt,.rt{opacity:1}.br,.ha{display:none}}
+</style>
+<header class="hero"><nav aria-label="Principal"><b>Bereia</b><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><a class="ap" href="/app/">Usar na web</a></nav>
+<div class="band"><div class="w"><div class="hg"><div><h1>Leia a Bíblia e confira no original</h1><p class="sub">Referências que abrem ao passar o mouse, hebraico e grego palavra por palavra e um lugar para escrever os seus estudos.</p>
+<div class="ac"><button class="bt p" id="ins">Instalar no computador</button><a class="bt s" href="/app/">Usar na web</a></div><p class="nt" id="nt">Gratuito e sem cadastro. Windows, Mac e Linux.</p></div>
+<figure class="an" id="an"><svg id="sv" viewBox="22 14 556 502" role="img" aria-label="Anel com os 66 livros da Bíblia e linhas ligando um versículo a outros textos"></svg><figcaption><p id="cv"></p><button class="pz" id="pz"></button></figcaption></figure></div>
+<div class="vs"><p>Gênesis 1:1, da direita para a esquerda</p><div class="ws" id="ws"></div><p class="dt" id="dt" aria-live="polite"></p></div></div></div></header>
+<style>
+.fx{display:grid;gap:clamp(44px,6vw,84px)}.f{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:center}.f:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.f:nth-child(even) .tx{order:2}
+.f h2{font-size:clamp(30px,3.400vw,44px);margin-bottom:14px}.f p{max-width:32em}.f figure{margin:0;border-radius:22px;padding:clamp(14px,2.400vw,30px);background:var(--c)}.f img{border-radius:12px;box-shadow:0 14px 40px #0003}
+@media(max-width:820px){.f,.f:nth-child(even){grid-template-columns:minmax(0,1fr)}.f:nth-child(even) .tx{order:0}}
+</style>
+<main><section class="band" id="recursos"><div class="w fx">
+<div class="f"><div class="tx"><h2>Um texto leva a outro</h2><p>Cada versículo mostra as passagens ligadas a ele. Passe o mouse para ler ou clique para abrir ao lado, sem perder o lugar. Você também pode adicionar as suas.</p></div><figure style="--c:var(--c2)"><img src="/img/leitura.webp" width="1200" height="780" alt="Tela de leitura com o texto de um versículo citado aberto em uma janela"></figure></div>
+<div class="f"><div class="tx"><h2>O que está escrito, palavra por palavra</h2><p>Toda a Bíblia em hebraico, aramaico e grego, com pronúncia e tradução ao pé da letra. Clique em uma palavra para ver a gramática e onde mais ela aparece.</p></div><figure style="--c:var(--c1)"><img loading="lazy" src="/img/original.webp" width="1200" height="780" alt="João 1 em grego, com a tradução literal embaixo de cada palavra"></figure></div>
+<div class="f"><div class="tx"><h2>Seus estudos, do seu jeito</h2><p>Junte trechos, anote sobre palavras específicas, monte perguntas e listas. Comece de um modelo ou de um dos seis temas prontos sobre salvação, que mostram leituras diferentes do mesmo texto.</p></div><figure style="--c:var(--c3)"><img loading="lazy" src="/img/estudo.webp" width="1200" height="780" alt="Editor de estudos com um trecho bíblico anotado"></figure></div>
+</div></section>
+<style>
+.ot{background:var(--soft)}.ot h2{font-size:clamp(28px,3vw,40px);margin-bottom:26px}.ot dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 38px;margin:0}.ot dt{font:700 23px/1.2 var(--read)}.ot dd{margin:6px 0 0;color:var(--mut)}
+.in h2{font-size:clamp(32px,4vw,52px);margin-bottom:12px}.in>.w>p{max-width:40em}.tb{display:flex;gap:6px;overflow-x:auto;margin:28px 0 0;padding:3px}.tb button{flex:none;border:1.5px solid var(--line);background:none;color:inherit;border-radius:99px;min-height:46px;padding:0 20px;font:600 16px var(--ui);cursor:pointer}.tb [aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.pa{background:var(--soft);border-radius:22px;padding:clamp(22px,3vw,38px);margin-top:16px}.pa ol{margin:0;padding-left:1.300em;display:grid;gap:9px;font-size:18px;max-width:44em}.pa li::marker{font-weight:700;color:var(--acc)}.pa .d{color:var(--mut);margin-top:16px;max-width:44em}.pa .bt{background:var(--acc);color:var(--on);margin-top:20px}
+.pq{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:30px 50px}.pq h2{grid-column:1/-1;font-size:clamp(28px,3vw,40px)}.pq h3{font-size:22px;margin-bottom:7px}.pq p{color:var(--mut)}
+footer{background:var(--wine);color:#f3dfe8;font-size:15px}footer h2{font-size:24px;color:#fff;margin-bottom:12px}footer p{max-width:72em;margin-bottom:9px}
+</style>
+<section class="band ot"><div class="w"><h2>Também vem com</h2><dl><div><dt>Oito opções de texto</dt><dd>Cinco em português, o original em hebraico e grego, uma em espanhol e uma em inglês. Dá para comparar todas no mesmo versículo.</dd></div><div><dt>Busca em toda a Bíblia</dt><dd>Por palavra ou frase exata, no Antigo ou no Novo Testamento.</dd></div><div><dt>Uso sem internet</dt><dd>Depois de baixar os textos uma vez, o app abre em qualquer lugar.</dd></div><div><dt>Claro ou escuro</dt><dd>Dois visuais e letra do tamanho que você preferir.</dd></div></dl></div></section>
+<section class="band in" id="instalar"><div class="w"><h2>Como instalar</h2><p>A instalação é feita pelo próprio navegador. O Bereia ganha um ícone e uma janela só dele, e as novidades chegam sozinhas quando houver internet.</p>
+<div class="tb" role="tablist" id="tb" aria-label="Seu aparelho"></div><div class="pa" id="pa" role="tabpanel"></div></div></section>
+<section class="band ot"><div class="w pq"><h2>Bom saber</h2>
+<div><h3>Onde ficam meus estudos?</h3><p>Só no seu aparelho, no navegador que você usa. Eles não são enviados para nenhum lugar. Faça um backup de vez em quando na aba Estudos, porque limpar os dados do navegador apaga tudo.</p></div>
+<div><h3>As atualizações apagam algo?</h3><p>Não. O app avisa quando há versão nova e seus estudos, notas e marcações continuam lá.</p></div>
+<div><h3>A tradução palavra por palavra foi revisada?</h3><p>Ainda não por um especialista. Ela foi gerada por programa a partir de um vocabulário traduzido e da gramática do original. Use para estudar e confira em outra fonte antes de ensinar.</p></div></div></section></main>
+<footer class="band"><div class="w"><h2>Textos e licenças</h2>
+<p>Bíblia Livre, © Diego Santos, Mario Sérgio e Marco Teles, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>. Nova Versão de Acesso Livre, <a href="https://www.biblianva.com.br/">biblianva.com.br</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Bíblia Livre Para Todos, © 2022 Free Bible Ministry, CC BY-SA 4.0. Tradução para Tradutores, Ellis W. Deibler Jr., CC BY-SA 4.0. Nestes textos foram corrigidos espaços faltantes e, no último, retirados códigos técnicos. Reina-Valera 1909 e King James: domínio público.</p>
+<p>Hebraico, grego, números de Strong e gramática: <a href="https://www.stepbible.org/">STEPBible.org</a>, Tyndale House, Cambridge, CC BY 4.0. Referências cruzadas: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a>, CC BY. Letras Gentium Book Plus, Hanken Grotesk e Noto Serif Hebrew: <a href="https://openfontlicense.org/">SIL Open Font License</a>.</p>
+<p>O nome vem de Atos 17:11: em Bereia, as pessoas examinavam as Escrituras todos os dias.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const W=[['בְּרֵאשִׁ֖ית','bereshit','em princípio','“Em” mais “princípio”. Não há artigo: o hebraico não diz “no”.'],['בָּרָ֣א','bara','criou','Verbo no singular. No Antigo Testamento, nesta forma, é sempre Deus quem cria.'],['אֱלֹהִ֑ים','elohim','Deus','A palavra tem forma de plural, mas o verbo está no singular.'],['אֵ֥ת','et','(obj.)','Partícula que marca o objeto direto. Não tem equivalente em português.'],['הַשָּׁמַ֖יִם','hashamayim','os céus','Em hebraico, “céus” não tem forma singular.'],['וְאֵ֥ת','ve’et','e (obj.)','“E” junto da mesma partícula de objeto.'],['הָאָֽרֶץ׃','ha’arets','a terra','A mesma palavra também significa país ou região.']];
+$('ws').innerHTML=W.map((w,i)=>`<button data-w="${i}" aria-pressed="${i==1}"><b lang="he" dir="rtl">${w[0]}</b><i>${w[1]}</i><span>${w[2]}</span></button>`).join('');
+const mostra=i=>{$('dt').textContent=W[i][3];$('ws').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
+$('ws').onclick=e=>{const b=e.target.closest('button');if(b)mostra(+b.dataset.w)};mostra(1);
+const LV=[[3.5,13.1],[13.1,21.4],[21.4,28.0],[28.0,35.8],[35.8,43.3],[50.3,56.4],[56.4,62.0],[62.0,64.0],[64.0,71.1],[71.1,77.2],[77.2,82.9],[82.9,89.2],[89.2,96.0],[96.0,103.8],[103.8,107.3],[107.3,111.5],[111.5,115.0],[122.0,130.6],[130.6,149.5],[149.5,156.7],[156.7,160.6],[160.6,163.7],[170.7,182.1],[182.1,191.9],[191.9,194.2],[194.2,203.5],[203.5,207.5],[214.5,218.8],[218.8,220.8],[220.8,224.1],[224.1,226.1],[226.1,228.1],[228.1,231.0],[231.0,233.0],[233.0,235.0],[235.0,237.0],[237.0,239.0],[239.0,243.3],[243.3,245.3],[252.3,259.0],[259.0,263.7],[263.7,269.8],[269.8,275.4],[275.4,282.1],[289.1,293.8],[293.8,298.5],[298.5,302.7],[302.7,305.2],[305.2,307.8],[307.8,309.8],[309.8,311.8],[311.8,314.1],[314.1,316.1],[316.1,318.7],[318.7,320.7],[320.7,322.7],[322.7,324.7],[331.7,335.8],[335.8,338.1],[338.1,340.4],[340.4,342.4],[342.4,344.7],[344.7,346.7],[346.7,348.7],[348.7,350.7],[350.7,356.5]],VS=[["Romanos 8:28",291.3,"E sabemos que todas as coisas juntamente contribuem para o bem daqueles que amam a Deus, dos que são chamados segundo o seu propósito.",[["1Pe 5:10",340.2],["Gn 50:20",13.0],["2Tm 1:9",318.9],["Dt 8:2",37.5],["Ap 3:19",351.4],["Ef 1:9",305.4],["Zc 13:9",242.8],["Sl 46:1",136.3],["Ne 1:5",107.5],["Mc 12:30",262.4],["Jr 24:5",186.5],["At 13:48",278.4]],"Rm 8:28"],["Gênesis 1:1",3.6,"No princípio criou Deus os céus e a terra.",[["Jo 1:1",269.9],["Hb 11:3",335.0],["Is 45:18",178.4],["Cl 1:16",310.1],["Jó 38:4",129.7],["At 17:24",279.3],["Ne 9:6",110.0]],"Gn 1:1"],["Isaías 53:5",179.8,"Porém ele foi ferido por nossas transgressões, e esmagado por nossas perversidades; o castigo que nos traz a paz estava sobre ele, e por suas feridas fomos curados.",[["1Pe 2:24",338.8],["Mt 20:28",257.0],["2Co 5:21",300.0],["Rm 5:6",290.4]],"Is 53:5"],["João 1:1",269.9,"No princípio era a Palavra, e a Palavra estava junto de Deus, e a Palavra era Deus.",[["Gn 1:1",3.6],["Cl 1:17",310.1],["1Jo 1:1",342.6],["Pv 8:22",151.2]],"Jo 1:1"],["Salmos 23:1",133.4,"O SENHOR é meu pastor, nada me faltará.",[["Fp 4:19",309.6],["Jo 10:11",272.3],["Is 40:11",177.5],["Ap 7:17",352.4],["Mt 6:33",253.6],["1Pe 2:25",338.8],["Ez 34:11",200.7]],"Sl 23:1"],["Efésios 2:8",305.9,"Porque pela graça sois salvos, por meio da fé; e isto não vem de vós; é dom de Deus;",[["Rm 3:22",289.8],["Jo 1:12",269.9],["Tg 1:16",336.0],["At 16:31",279.1]],"Ef 2:8"]];
+// anel dos 66 livros: ângulo proporcional ao tamanho do livro, ligações reais da base de referências
+const CO=['#f3c987','#eeaaa0','#a9d49b','#9cc4ea','#b9aef0','#f59dbf','#8fd6cd'],GI=[4,16,21,26,38,43,56,65],GC=[0,1,2,3,4,5,0,6],X=300,Y=265,P=(a,r)=>[X+r*Math.sin(a*Math.PI/180),Y-r*Math.cos(a*Math.PI/180)].map(n=>n.toFixed(1)),cor=i=>CO[GC[GI.findIndex(z=>i<=z)]],livro=a=>LV.findIndex(z=>a>=z[0]&&a<=z[1]);
+const parado=matchMedia('(prefers-reduced-motion:reduce)');
+$('sv').innerHTML=LV.map(([a,b],i)=>`<path class="lv" data-l="${i}" stroke="${cor(i)}" d="M${P(a+.25,205)}A205 205 0 0 1 ${P(b-.25,205)}"/>`).join('')+'<g id="li"></g>';
+const rotulo=(t,a,r,c)=>{const[x,y]=P(a,r),s=Math.sin(a*Math.PI/180);return `<text class="${c}" x="${x}" y="${+y+5}" text-anchor="${s>.25?'start':s<-.25?'end':'middle'}">${t}</text>`};
+let vi=0,anda=!parado.matches,ti,visivel=true;
+function liga(){const[n,a,t,L,ab]=VS[vi],on=new Set([livro(a),...L.map(z=>livro(z[1]))]),[x,y]=P(a,192);
+  $('sv').querySelectorAll('.lv').forEach(e=>e.classList.toggle('on',on.has(+e.dataset.l)));
+  $('li').innerHTML=L.map(([r,b],i)=>{const[u,v]=P(b,192),m=(a+b)/2,k=.16,d=`M${x} ${y}Q${(X+(x-X+(u-X))*k).toFixed(1)} ${(Y+(y-Y+(v-Y))*k).toFixed(1)} ${u} ${v}`,q=(.25+i*.16).toFixed(2);return `<path class="fi" pathLength="1" d="${d}" style="animation-delay:${q}s"/><path class="br" pathLength="1" d="${d}" style="animation-delay:${(+q+1+i*.31%1).toFixed(2)}s"/><circle class="pt" cx="${u}" cy="${v}" r="4.500" fill="${cor(livro(b))}" style="animation-delay:${(+q+.8).toFixed(2)}s"/><g class="rt" style="animation-delay:${(+q+.85).toFixed(2)}s">${rotulo(r,b,224,'')}</g>`}).join('')+`<circle class="ha" cx="${x}" cy="${y}" r="7"/><circle class="so" cx="${x}" cy="${y}" r="7"/>${rotulo(ab,a,229,'o')}`;
+  $('cv').innerHTML=`<b>${n}</b>${t}`}
+function bota(){$('pz').innerHTML=anda?'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>';$('pz').setAttribute('aria-label',anda?'Pausar a animação':'Continuar a animação');$('an').classList.toggle('pa',!(anda&&visivel)&&!parado.matches)}
+function passa(){clearInterval(ti);if(anda&&visivel&&!document.hidden)ti=setInterval(()=>{vi=(vi+1)%VS.length;liga()},7500)}
+liga();bota();passa();
+$('pz').onclick=()=>{if(parado.matches){vi=(vi+1)%VS.length;liga();return}anda=!anda;bota();passa()};if(parado.matches)$('pz').setAttribute('aria-label','Mostrar outro versículo');
+const olho=new IntersectionObserver(e=>{visivel=e[0].isIntersecting;bota();passa()});olho.observe($('sv'));document.addEventListener('visibilitychange',passa);
+const S={pc:['Chrome ou Edge',['Abra este site no Chrome ou no Edge.','Clique no ícone de instalar, no fim da barra de endereço.','Confirme em “Instalar”. O ícone aparece junto dos seus programas.'],'Não achou o ícone? No Edge, abra o menu e vá em Aplicativos. No Chrome, abra o menu e procure a opção de instalar a página como app.'],
+mac:['Safari no Mac',['Abra o app em “Usar na web”.','No menu Arquivo, escolha “Adicionar ao Dock”.','Confirme em “Adicionar”.'],'Instale antes de começar a escrever: o Safari guarda os dados do app separados dos do site.'],
+fx:['Firefox',['No Firefox, use o Bereia direto na web.','Para ter o ícone no computador, abra este site no Chrome ou no Edge e instale por lá.'],'Os estudos ficam no navegador em que foram escritos. Para levar de um para outro, use o backup.'],
+and:['Android',['Abra este site no Chrome.','Toque no menu e em “Adicionar à tela inicial”.','Escolha “Instalar”.'],'O Bereia foi pensado para o computador, mas também funciona no celular.'],
+ios:['iPhone e iPad',['Abra o app em “Usar na web”, no Safari.','Toque em Compartilhar e em “Adicionar à Tela de Início”.','Toque em “Adicionar”.'],'Instale antes de começar a escrever: os dados do app ficam separados dos do Safari.']};
+const u=navigator.userAgent,cel=/Android/i.test(u)?'and':/iPhone|iPad/i.test(u)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1?'ios':'';let sis=cel||(/Firefox/i.test(u)?'fx':/Safari/i.test(u)&&!/Chrome|Chromium|Edg/i.test(u)?'mac':'pc'),pede=null,feito=false;
+function tabs(){$('tb').innerHTML=Object.entries(S).map(([k,v])=>`<button role="tab" data-s="${k}" aria-selected="${k==sis}">${v[0]}</button>`).join('');const v=S[sis];$('pa').innerHTML=`<ol>${v[1].map(x=>`<li>${x}</li>`).join('')}</ol><p class="d">${v[2]}</p>${pede?'<button class="bt" data-i>Instalar agora</button>':'<a class="bt" href="/app/">Usar na web</a>'}`}
+tabs();if(cel){$('ins').textContent='Instalar no celular';$('nt').textContent='Gratuito e sem cadastro. Melhor no computador, mas funciona aqui também.'}
+async function instala(){if(feito){location.href='/app/';return}if(pede){const p=pede;pede=null;p.prompt();await p.userChoice.catch(()=>{});tabs();return}$('instalar').scrollIntoView()}
+$('ins').onclick=instala;$('tb').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sis=b.dataset.s;tabs()}};$('pa').onclick=e=>{if(e.target.closest('[data-i]'))instala()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;tabs()});addEventListener('appinstalled',()=>{feito=true;pede=null;$('ins').textContent='Abrir o Bereia';$('nt').textContent='Instalado. O ícone está junto dos seus programas.';tabs()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+</script></body></html>
