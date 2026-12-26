@@ -3,7 +3,7 @@
 <title>Bereia, estudo da Bíblia</title>
 <meta name="description" content="Estude a Bíblia com referências cruzadas, hebraico e grego palavra por palavra e um editor para os seus próprios estudos. Funciona no navegador e pode ser instalado no computador.">
 <meta property="og:title" content="Bereia, estudo da Bíblia"><meta property="og:description" content="Referências cruzadas, hebraico e grego palavra por palavra e espaço para os seus estudos."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icone-180.png"><meta name="theme-color" content="#5a1238">
+<script>{const q=matchMedia('(display-mode:standalone),(display-mode:window-controls-overlay),(display-mode:minimal-ui),(display-mode:fullscreen)'),vai=()=>{if(q.matches||navigator.standalone)location.replace('/app/')};vai();q.addEventListener('change',vai)}</script><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icone-180.png"><meta name="theme-color" content="#5a1238">
 <link rel="stylesheet" href="/app/f/fontes.css">
 <style>
 :root{color-scheme:light;--read:"Gentium Book Plus",Georgia,serif;--ui:"Hanken Grotesk",system-ui,sans-serif;--bg:#fff;--ink:#22161d;--mut:#6f5c67;--line:#e4d7de;--wine:#5a1238;--acc:#6b1644;--on:#fff;--soft:#f7f1f4;--c1:#f7d8e5;--c2:#d6e6f5;--c3:#dcebd6;
@@ -21,7 +21,7 @@ h1,h2,h3{font-family:var(--read);line-height:1.1;margin:0;text-wrap:balance}p{ma
 </style><script>{let t;try{t=localStorage.getItem('bereia-tema')||(JSON.parse(localStorage.getItem('bereia-v1')||'{}')||{}).tema}catch{}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme:dark)').matches?'escuro':'claro')}</script></head><body>
 <style>
 .hero{background:var(--hb);color:var(--hi)}.hero nav{display:flex;align-items:center;gap:8px 26px;padding:18px max(5vw,18px);max-width:calc(1180px + 10vw);margin:auto}
-.hero nav b{font:700 27px/1 var(--read);margin-right:auto}.hero nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.hero nav .ap{border:1.5px solid var(--sb);border-radius:99px;padding:9px 19px}.hero nav .ap:hover{background:var(--hi);color:var(--hb)}
+.hero nav b{font:700 27px/1 var(--read);margin-right:auto}.bt[hidden]{display:none}.hero nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.hero nav .ap{border:1.5px solid var(--sb);border-radius:99px;padding:9px 19px}.hero nav .ap:hover{background:var(--hi);color:var(--hb)}
 .hero .w{padding:clamp(24px,3vw,40px) 0 clamp(40px,5vw,68px)}.hero .band{padding-block:0}
 .hero h1{font-size:clamp(40px,6.4vw,76px);max-width:13em;line-height:1.02}.hero .sub{font-size:clamp(18px,1.700vw,21px);max-width:35em;margin:20px 0 30px;color:var(--hm)}
 .ac{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ac .p{background:var(--hi);color:var(--hb)}.ac .p:hover{opacity:.88}.ac .s{border-color:var(--sb);color:var(--hi)}.ac .s:hover{background:var(--hh)}.nt{font-size:15px;color:var(--hm);margin-top:15px}
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:var(--read);line-height:1.1;margin:0;text-wrap:balance}p{ma
 </style>
 <header class="hero"><nav aria-label="Principal"><b>Bereia</b><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><button class="sw" id="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Tema claro ou escuro"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="4"/><path d="M11 1.500v2M11 18.500v2M1.500 11h2M18.500 11h2M4.300 4.300l1.400 1.400M16.300 16.300l1.400 1.400M4.300 17.700l1.400-1.400M16.300 5.700l1.400-1.400"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.500 12.500A8 8 0 0 1 7.500 2.500a8 8 0 1 0 10 10Z"/></svg><i></i></button><a class="ap" href="/app/">Usar na web</a></nav>
 <div class="band"><div class="w"><div class="hg"><div><h1>Leia a Bíblia e confira no original</h1><p class="sub">Referências que abrem ao passar o mouse, hebraico e grego palavra por palavra e um lugar para escrever os seus estudos.</p>
-<div class="ac"><button class="bt p" id="ins">Instalar no computador</button><a class="bt s" href="/app/">Usar na web</a></div><p class="nt" id="nt">Gratuito e sem cadastro. Windows, Mac e Linux.</p></div>
+<div class="ac"><button class="bt p" id="ins">Instalar no computador</button><a class="bt s" id="web" href="/app/">Usar na web</a></div><p class="nt" id="nt">Gratuito e sem cadastro. Windows, Mac e Linux.</p></div>
 <figure class="an" id="an"><svg id="sv" viewBox="22 14 556 502" role="img" aria-label="Anel com os 66 livros da Bíblia e linhas ligando um versículo a outros textos"></svg><figcaption><p id="cv"></p></figcaption></figure></div>
 <div class="vs"><p>Gênesis 1:1, da direita para a esquerda</p><div class="ws" id="ws"></div><p class="dt" id="dt" aria-live="polite"></p></div></div></div></header>
 <style>
@@ -107,9 +107,12 @@ ios:['iPhone e iPad',['Abra o app em “Usar na web”, no Safari.','Toque em Co
 const u=navigator.userAgent,cel=/Android/i.test(u)?'and':/iPhone|iPad/i.test(u)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1?'ios':'';let sis=cel||(/Firefox/i.test(u)?'fx':/Safari/i.test(u)&&!/Chrome|Chromium|Edg/i.test(u)?'mac':'pc'),pede=null,feito=false;
 function tabs(){$('tb').innerHTML=Object.entries(S).map(([k,v])=>`<button role="tab" data-s="${k}" aria-selected="${k==sis}">${v[0]}</button>`).join('');const v=S[sis];$('pa').innerHTML=`<ol>${v[1].map(x=>`<li>${x}</li>`).join('')}</ol><p class="d">${v[2]}</p>${pede?'<button class="bt" data-i>Instalar agora</button>':'<a class="bt" href="/app/">Usar na web</a>'}`}
 tabs();if(cel){$('ins').textContent='Instalar no celular';$('nt').textContent='Gratuito e sem cadastro. Melhor no computador, mas funciona aqui também.'}
+const marca=v=>{try{v?localStorage.setItem('bereia-instalado','1'):localStorage.removeItem('bereia-instalado')}catch{}};
+function jaTem(){feito=true;$('ins').textContent='Abrir o Bereia';$('web').hidden=true;$('nt').textContent=cel?'Já instalado. O ícone está na tela do seu aparelho.':'Já instalado neste computador. O ícone está junto dos seus programas.'}
+const rot0=[$('ins').textContent,$('nt').textContent];try{if(localStorage.getItem('bereia-instalado'))jaTem()}catch{}
 async function instala(){if(feito){location.href='/app/';return}if(pede){const p=pede;pede=null;p.prompt();await p.userChoice.catch(()=>{});tabs();return}$('instalar').scrollIntoView()}
 $('ins').onclick=instala;$('tb').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sis=b.dataset.s;tabs()}};$('pa').onclick=e=>{if(e.target.closest('[data-i]'))instala()};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;tabs()});addEventListener('appinstalled',()=>{feito=true;pede=null;$('ins').textContent='Abrir o Bereia';$('nt').textContent='Instalado. O ícone está junto dos seus programas.';tabs()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;if(feito){feito=false;marca(0);[$('ins').textContent,$('nt').textContent]=rot0;$('web').hidden=false}tabs()});addEventListener('appinstalled',()=>{pede=null;marca(1);jaTem();tabs()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script></body></html>

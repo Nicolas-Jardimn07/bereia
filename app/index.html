@@ -426,8 +426,8 @@ document.addEventListener('submit',e=>{if(e.target.id=='ft'){e.preventDefault();
 })();
 down={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.json')?'application/json':'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
 // ---- app instalado, uso sem internet e versões novas
-let inst=null,off={n:0,t:0,on:false,fim:false};const solo=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(flu=='ba')flutua('ba',1)});addEventListener('appinstalled',()=>{inst=null;aviso('Bereia instalado.');baixaTudo()});
+let inst=null,off={n:0,t:0,on:false,fim:false};const solo=matchMedia('(display-mode:standalone),(display-mode:window-controls-overlay),(display-mode:minimal-ui),(display-mode:fullscreen)').matches||navigator.standalone;if(solo){try{localStorage.setItem('bereia-instalado','1')}catch{}const t=document.querySelector('.top h1');t.textContent='Bereia'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(flu=='ba')flutua('ba',1)});addEventListener('appinstalled',()=>{inst=null;try{localStorage.setItem('bereia-instalado','1')}catch{}aviso('Bereia instalado.');baixaTudo()});
 const lista=()=>fetch('/arquivos.json').then(r=>r.json());
 async function confere(){try{const L=await lista(),c=await caches.open('dados'),k=new Set((await c.keys()).map(r=>{const u=new URL(r.url);return u.pathname+u.search}));off.t=L.length;off.n=L.filter(x=>k.has(x)).length;off.fim=off.n==off.t;return L.filter(x=>!k.has(x))}catch{return[]}}
 function mostraOff(){const b=$('boff');if(b){b.textContent=off.fim?'Pronto':off.on?`${Math.round(100*off.n/(off.t||1))}%`:'Baixar';b.disabled=off.fim||off.on}}
