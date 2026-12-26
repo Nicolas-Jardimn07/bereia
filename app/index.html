@@ -434,7 +434,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('#boff'))navigat
 if('serviceWorker'in navigator){navigator.storage?.persist?.().catch(()=>{});let ja=!!navigator.serviceWorker.controller;
   const nova=w=>{const a=$('av');clearTimeout(tA);a.textContent='Há uma versão nova do Bereia. ';const b=document.createElement('button');b.textContent='Atualizar';b.onclick=()=>{b.disabled=true;w.postMessage('atualiza')};a.append(b);a.hidden=false};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(ja)location.reload();else{ja=true;if(solo)baixaTudo()}});
-  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(g=>{if(g.waiting&&ja)nova(g.waiting);g.addEventListener('updatefound',()=>{const w=g.installing;w?.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)nova(w)})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{});
+  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(g=>{setTimeout(()=>g.update().catch(()=>{}),3000);if(g.waiting&&ja)nova(g.waiting);g.addEventListener('updatefound',()=>{const w=g.installing;w?.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)nova(w)})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})}).catch(()=>{});
   confere().then(()=>{if(solo&&!off.fim&&!navigator.connection?.saveData)setTimeout(baixaTudo,4000)})}
 }
 </script></body></html>

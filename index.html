@@ -101,6 +101,6 @@ tabs();if(cel){$('ins').textContent='Instalar no celular';$('nt').textContent='G
 async function instala(){if(feito){location.href='/app/';return}if(pede){const p=pede;pede=null;p.prompt();await p.userChoice.catch(()=>{});tabs();return}$('instalar').scrollIntoView()}
 $('ins').onclick=instala;$('tb').onclick=e=>{const b=e.target.closest('[data-s]');if(b){sis=b.dataset.s;tabs()}};$('pa').onclick=e=>{if(e.target.closest('[data-i]'))instala()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;tabs()});addEventListener('appinstalled',()=>{feito=true;pede=null;$('ins').textContent='Abrir o Bereia';$('nt').textContent='Instalado. O ícone está junto dos seus programas.';tabs()});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script></body></html>
