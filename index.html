@@ -24,6 +24,7 @@ h1,h2,h3{font-family:var(--read);line-height:1.1;margin:0;text-wrap:balance}p{ma
 .hero nav b{font:700 27px/1 var(--read);margin-right:auto}.bt[hidden]{display:none}.hero nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.hero nav .ap{border:1.5px solid var(--sb);border-radius:99px;padding:9px 19px}.hero nav .ap:hover{background:var(--hi);color:var(--hb)}
 .hero .w{padding:clamp(24px,3vw,40px) 0 clamp(40px,5vw,68px)}.hero .band{padding-block:0}
 .hero h1{font-size:clamp(40px,6.4vw,76px);max-width:13em;line-height:1.02}.hero .sub{font-size:clamp(18px,1.700vw,21px);max-width:35em;margin:20px 0 30px;color:var(--hm)}
+.hero .hg .sub{margin-bottom:20px}.nm{max-width:36em;margin:0 0 28px;padding:16px 20px;border-radius:18px;background:var(--hh);font:19px/1.5 var(--read)}.nm b{display:block;font-size:21px}.nm span{white-space:nowrap;font-weight:700}
 .ac{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ac .p{background:var(--hi);color:var(--hb)}.ac .p:hover{opacity:.88}.ac .s{border-color:var(--sb);color:var(--hi)}.ac .s:hover{background:var(--hh)}.nt{max-width:34em;font-size:15px;color:var(--hm);margin-top:15px}
 .vs{margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--hl);padding-top:22px}.vs>p{font-size:16px;color:var(--hm)}
 .ws{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:4px 10px;justify-content:flex-start;margin:10px 0 0}
@@ -45,7 +46,7 @@ h1,h2,h3{font-family:var(--read);line-height:1.1;margin:0;text-wrap:balance}p{ma
 @media(prefers-reduced-motion:reduce){.fi{stroke-dashoffset:0}.pt,.rt{opacity:1}.br,.ha{display:none}}
 </style>
 <header class="hero"><nav aria-label="Principal"><b>Bereia</b><a href="#recursos">Recursos</a><a href="#instalar">Instalar</a><button class="sw" id="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Tema claro ou escuro"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="4"/><path d="M11 1.500v2M11 18.500v2M1.500 11h2M18.500 11h2M4.300 4.300l1.400 1.400M16.300 16.300l1.400 1.400M4.300 17.700l1.400-1.400M16.300 5.700l1.400-1.400"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.500 12.500A8 8 0 0 1 7.500 2.500a8 8 0 1 0 10 10Z"/></svg><i></i></button><a class="ap" href="/app/">Usar na web</a></nav>
-<div class="band"><div class="w"><div class="hg"><div><h1>Leia a Bíblia e confira no original</h1><p class="sub">Referências que abrem ao passar o mouse, hebraico e grego palavra por palavra e um lugar para escrever os seus estudos.</p>
+<div class="band"><div class="w"><div class="hg"><div><h1>Estude a Bíblia e confira por si mesmo</h1><p class="sub">O Bereia é um app gratuito de estudo bíblico, com referências ligadas a cada versículo, hebraico e grego palavra por palavra e um lugar para escrever os seus estudos.</p><p class="nm"><b>Por que Bereia?</b> É a cidade onde as pessoas ouviram Paulo com boa vontade e examinavam as Escrituras todos os dias, para ver se era assim mesmo. <span>Atos 17:11</span></p>
 <div class="ac"><button class="bt p" id="ins">Instalar no computador</button><a class="bt s" id="web" href="/app/">Usar na web</a></div><p class="nt" id="nt">Gratuito e sem cadastro. Windows, Mac e Linux.</p></div>
 <figure class="an" id="an"><svg id="sv" viewBox="22 14 556 502" role="img" aria-label="Anel com os 66 livros da Bíblia e linhas ligando um versículo a outros textos"></svg><figcaption><p id="cv"></p></figcaption></figure></div>
 <div class="vs"><p>Gênesis 1:1<span class="gr">, da direita para a esquerda</span><span class="pe">, na ordem do hebraico, de cima para baixo</span></p><div class="ws" id="ws"></div><p class="dt" id="dt" aria-live="polite"></p></div></div></div></header>
@@ -76,7 +77,7 @@ footer{background:var(--wine);color:#f3dfe8;font-size:15px}footer h2{font-size:2
 <footer class="band"><div class="w"><h2>Textos e licenças</h2>
 <p>Bíblia Livre, © Diego Santos, Mario Sérgio e Marco Teles, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>. Nova Versão de Acesso Livre, <a href="https://www.biblianva.com.br/">biblianva.com.br</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Bíblia Livre Para Todos, © 2022 Free Bible Ministry, CC BY-SA 4.0. Tradução para Tradutores, Ellis W. Deibler Jr., CC BY-SA 4.0. Nestes textos foram corrigidos espaços faltantes e, no último, retirados códigos técnicos. Reina-Valera 1909 e King James: domínio público.</p>
 <p>Hebraico, grego, números de Strong e gramática: <a href="https://www.stepbible.org/">STEPBible.org</a>, Tyndale House, Cambridge, CC BY 4.0. Referências cruzadas: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a>, CC BY. Letras Gentium Book Plus, Hanken Grotesk e Noto Serif Hebrew: <a href="https://openfontlicense.org/">SIL Open Font License</a>.</p>
-<p>O nome vem de Atos 17:11: em Bereia, as pessoas examinavam as Escrituras todos os dias.</p></div></footer>
+</div></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
